@@ -42,24 +42,19 @@ The summaries below are calculated from `outputs/cleaned_data.csv` (after duplic
 
 The script selects chart columns by matching names and column order. With this dataset, the grouping chart uses Gender and Math, while the relationship chart uses Attendance and Math. The charts are exploratory summaries, not evidence of causal effects.
 
-## Chart previews
+## Visualizations
 
-### Score distributions
+### Score Distributions
+![Score Distributions](outputs/score_distributions.png)
 
-![Student score distributions](outputs/score_distributions.png)
+### Correlation Heatmap
+![Correlation Heatmap](outputs/correlation_heatmap.png)
 
-### Feature correlations
+### Performance by Group
+![Performance by Group](outputs/performance_by_group.png)
 
-![Correlation heatmap](outputs/correlation_heatmap.png)
-
-### Mean performance by group
-
-![Mean Math score by gender](outputs/performance_by_group.png)
-
-### Relationship between numeric features
-
-![Math and Science relationship](outputs/feature_relationship.png)
-
+### Feature Relationship
+![Feature Relationship](outputs/feature_relationship.png)
 ## Installation
 
 1. Install Python 3.10 or later.
