@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">STUDENT PERFORMANCE ANALYSIS</title><desc id="desc">Data cleaning • score distributions • attendance insights</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101B31"/><stop offset="1" stop-color="#172D48"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#347EC2" stop-opacity=".25"/><stop offset="1" stop-color="#347EC2" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="420" rx="26" fill="url(#bg)"/><circle cx="920" cy="200" r="330" fill="url(#glow)"/><path d="M0 355C220 300 360 440 590 360S980 300 1200 360V420H0Z" fill="#fff" opacity=".025"/>
+<rect x="70" y="68" width="250" height="34" rx="17" fill="#347EC2" opacity=".18"/><circle cx="91" cy="85" r="5" fill="#347EC2"/><text x="108" y="91" fill="#347EC2" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">PYTHON • PANDAS</text>
+<text x="70" y="175" fill="#F4F7FB" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing=".4">STUDENT PERFORMANCE ANALYSIS</text>
+<text x="70" y="220" fill="#C2CDDA" font-family="Arial,sans-serif" font-size="18">Data cleaning • score distributions • attendance insights</text>
+<rect x="70" y="270" width="58" height="5" rx="2.5" fill="#347EC2"/><text x="70" y="315" fill="#8FA1B6" font-family="Arial,sans-serif" font-size="14">PORTFOLIO PROJECT • YALAMANCHILI CHAITANYA</text>
+<g transform="translate(620 110)"><path d="M0 240H280" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><rect x="25" y="145" width="42" height="95" rx="8" fill="#347EC2"/><rect x="95" y="95" width="42" height="145" rx="8" fill="#347EC2" opacity=".8"/><rect x="165" y="55" width="42" height="185" rx="8" fill="#347EC2" opacity=".65"/><rect x="235" y="115" width="42" height="125" rx="8" fill="#347EC2" opacity=".45"/><path d="M20 115L90 80L160 45L230 90" stroke="#F3F7FB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="45" r="7" fill="#fff"/></g>
+</svg>
