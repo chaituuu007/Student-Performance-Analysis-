@@ -1,121 +1,70 @@
-﻿# Student Performance Analysis
+# Student Performance Analysis
 
-A beginner-friendly data analysis project that cleans a student records CSV, summarizes academic and attendance measures, and creates four visualizations. The workflow keeps the original `students.csv` unchanged and writes the cleaned dataset and charts to `outputs/`.
+A Python data-analysis project that cleans a student records CSV, summarizes academic and attendance measures, and generates exploratory visualizations. The original CSV is kept unchanged; generated files are saved in the outputs folder.
 
-## Objectives
+## Project goals
 
-- Prepare the source data for analysis by standardizing columns and handling duplicate and missing values.
+- Clean missing, duplicate and inconsistent values.
 - Summarize student scores and attendance.
-- Explore score distributions, relationships between numeric features, and average performance across groups.
-- Save reusable outputs that can be reviewed alongside the source data.
+- Explore numeric distributions, correlations and group averages.
+- Save a cleaned dataset and charts for review.
 
 ## Dataset
 
-The source file, [`students.csv`](students.csv), contains 100 rows and 8 columns: `Student_ID`, `Name`, `Gender`, `Age`, `Math`, `Science`, `English`, and `Attendance`. The three subject columns and attendance are numeric measures; the ID, name, and gender columns identify or describe students. The provided CSV has one missing value in each of Math, Science, English, and Attendance. It also contains four duplicate records, which the analysis removes before producing the cleaned file. No external dataset is required.
+The repository includes students.csv. The current dataset contains 100 records and 8 columns: Student_ID, Name, Gender, Age, Math, Science, English and Attendance. The dataset is used for demonstration and learning; findings should not be generalized to a wider student population.
 
-## Technologies
+## Tools
 
-- Python 3
-- pandas for reading, cleaning, and summarizing tabular data
-- Matplotlib and Seaborn for charts
+- Python 3.10+
+- pandas
+- Matplotlib
+- Seaborn
 
-## Data cleaning
+## Data preparation
 
-The `clean_data` function in [`src/analysis.py`](src/analysis.py) applies these steps:
+The script standardizes column names, removes duplicate rows, trims text values, converts numeric-looking columns and fills missing numeric values with their median and categorical values with their mode. It writes the cleaned data to outputs/cleaned_data.csv and does not overwrite the source CSV.
 
-1. Trims column names, replaces whitespace with underscores, and converts names to lowercase.
-2. Removes duplicate rows.
-3. Trims whitespace from text values and attempts to convert numeric-looking text columns to numbers.
-4. Replaces blank text cells with missing values.
-5. Fills missing numeric values with that column's median and missing categorical values with that column's most common value.
+## Run locally
 
-For this dataset, the output has 96 rows. The four missing subject/attendance values are filled during cleaning. The original source file is not modified.
+From the repository root:
 
-## Analysis and key findings
+    python -m venv .venv
 
-The summaries below are calculated from `outputs/cleaned_data.csv` (after duplicate removal and median imputation):
+Activate the environment on Windows:
 
-- Mean scores: Math **74.35**, Science **69.07**, and English **74.83**.
-- Mean attendance: **84.08**.
-- Average Math is higher for Female students (**78.26**) than Male students (**70.15**) in this dataset; the Non-binary group average is **75.16**. These are descriptive group averages and do not imply causation.
-- The generated charts show subject score distributions, correlations among numeric columns, mean score by gender, and the relationship between attendance and Math.
+    .venv\Scripts\Activate.ps1
 
-The script selects chart columns by matching names and column order. With this dataset, the grouping chart uses Gender and Math, while the relationship chart uses Attendance and Math. The charts are exploratory summaries, not evidence of causal effects.
+On macOS/Linux:
 
-## Visualizations
+    source .venv/bin/activate
 
-### Score Distributions
-![Score Distributions](outputs/score_distributions.png)
+Install dependencies and run:
 
-### Correlation Heatmap
-![Correlation Heatmap](outputs/correlation_heatmap.png)
+    python -m pip install -r requirements.txt
+    python analysis.py
 
-### Performance by Group
-![Performance by Group](outputs/performance_by_group.png)
+To choose an input file or output folder:
 
-### Feature Relationship
-![Feature Relationship](outputs/feature_relationship.png)
-## Installation
+    python analysis.py --input students.csv --output-dir outputs
 
-1. Install Python 3.10 or later.
-2. Clone or download this repository and open a terminal in the project folder.
-3. (Recommended) Create and activate a virtual environment:
+## Outputs
 
-   ```bash
-   python -m venv .venv
-   ```
+The script creates:
 
-   On Windows:
-
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
-
-   On macOS/Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-4. Install the dependencies listed in `requirements.txt`:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-## Run the project
-
-From the project root, run:
-
-```bash
-python src/analysis.py
-```
-
-The command reads the first eligible CSV in the project root and saves `cleaned_data.csv` plus four PNG charts in `outputs/`. To specify an input file explicitly:
-
-```bash
-python src/analysis.py --input path/to/students.csv
-```
-
-To save results to a different folder:
-
-```bash
-python src/analysis.py --output-dir path/to/output-folder
-```
+- outputs/cleaned_data.csv
+- outputs/score_distributions.png
+- outputs/correlation_heatmap.png
+- outputs/performance_by_group.png
+- outputs/feature_relationship.png
 
 ## Project structure
 
-```text
-Student-Performance-Analysis/
-├── students.csv                    # Original student records
-├── requirements.txt                # Python dependencies
-├── src/
-│   └── analysis.py                 # Cleaning, analysis, and chart generation
-└── outputs/
-    ├── cleaned_data.csv            # Cleaned dataset generated by the script
-    ├── score_distributions.png     # Score distributions
-    ├── correlation_heatmap.png     # Numeric feature correlations
-    ├── performance_by_group.png    # Average outcome by category
-    └── feature_relationship.png    # Relationship between numeric features
-```
+    Student-Performance-Analysis-/
+    ├── analysis.py
+    ├── students.csv
+    ├── requirements.txt
+    └── outputs/                 # Generated when the script runs
 
+## Notes
+
+This is an exploratory portfolio project. Group averages and correlations describe this dataset only; they do not establish causation. Run the script with the included data to regenerate the outputs.
