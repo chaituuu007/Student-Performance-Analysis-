@@ -1,6 +1,6 @@
 """Clean a student performance CSV and create a small set of PNG charts.
 
-Run from any directory with ``python src/analysis.py``. The input CSV is
+Run from the repository root with ``python analysis.py``. The input CSV is
 discovered in the project root (or supplied with ``--input``); source files
 are never modified.
 """
@@ -20,7 +20,7 @@ import pandas as pd
 import seaborn as sns
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
