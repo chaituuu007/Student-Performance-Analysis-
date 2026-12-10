@@ -1,0 +1,22 @@
+name: Portfolio runtime test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python analysis.py
+      - name: Verify generated outputs
+        run: |
+          test -s outputs/cleaned_data.csv
+          test -s outputs/score_distributions.png
+          test -s outputs/correlation_heatmap.png
+          test -s outputs/performance_by_group.png
+          test -s outputs/feature_relationship.png
