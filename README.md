@@ -1,5 +1,10 @@
 # Student Performance Analysis
 
+
+<p align="center">
+  <img src="assets/project-overview.svg" alt="Student Performance Analysis  project overview" width="100%">
+</p>
+
 A Python data-analysis project that cleans a student records CSV, summarizes academic and attendance measures, and generates exploratory visualizations. The original CSV is kept unchanged; generated files are saved in the outputs folder.
 
 ## Project goals
